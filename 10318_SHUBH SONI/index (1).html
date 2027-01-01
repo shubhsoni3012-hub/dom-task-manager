@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Daybook</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>My Daybook</h1>
+
+    <!-- add notebook -->
+    <input type="text" id="bookName" placeholder="Notebook name">
+    <button id="addBookButton">Add Notebook</button>
+
+    <div id="bookList"></div>
+
+    <!-- this part shows after selecting a notebook -->
+    <div id="noteArea" style="display: none;">
+        <h2 id="bookTitle"></h2>
+
+        <form id="noteForm">
+            <input type="text" name="title" placeholder="Task title">
+            <input type="text" name="info" placeholder="Details">
+            <select name="level">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+            </select>
+            <button type="submit" id="saveButton">Add Task</button>
+        </form>
+
+        <div class="columns">
+            <div class="column">
+                <h3>To do</h3>
+                <div id="todo"></div>
+            </div>
+            <div class="column">
+                <h3>Doing</h3>
+                <div id="doing"></div>
+            </div>
+            <div class="column">
+                <h3>Done</h3>
+                <div id="done"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

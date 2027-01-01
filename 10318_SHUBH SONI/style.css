@@ -1,0 +1,325 @@
+/* Apply box-sizing to everything so padding doesn't break sizes */
+* {
+    box-sizing: border-box;
+}
+
+/* Whole page look */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #fdf8e8;
+    background-image: linear-gradient(to bottom, #fdf8e8, #f2e8cc);
+    color: #2c3e50;
+    text-align: center;
+    padding: 30px 16px 50px;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Main title */
+h1 {
+    color: #2c3e50;
+    font-size: 36px;
+    margin: 0 0 20px;
+    letter-spacing: 0.5px;
+}
+
+/* Notebook title inside the open notebook */
+#bookTitle {
+    color: #2c3e50;
+    font-size: 24px;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e6dcc0;
+}
+
+/* Text boxes and dropdown menu */
+input, select {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    margin: 4px;
+    border: 1px solid #d5c9ab;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #2c3e50;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Highlight when typing or clicking an input */
+input:focus, select:focus {
+    outline: none;
+    border-color: #2c3e50;
+    box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.12);
+}
+
+/* Default button style */
+button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 16px;
+    margin: 4px;
+    border: none;
+    border-radius: 8px;
+    background-color: #e9e0c8;
+    color: #2c3e50;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+button:hover {
+    background-color: #ddd1b2;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Main action buttons: Add Notebook and Add/Update Task */
+#addBookButton,
+#saveButton {
+    background-color: #2c3e50;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(44, 62, 80, 0.2);
+}
+
+#addBookButton:hover,
+#saveButton:hover {
+    background-color: #1f2e3d;
+}
+
+/* Row of notebook buttons */
+#bookList {
+    margin: 20px auto 24px;
+    max-width: 920px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+#bookList button {
+    background-color: #ffffff;
+    color: #2c3e50;
+    border: 1px solid #d5c9ab;
+    border-radius: 20px;
+    padding: 8px 18px;
+    margin: 0;
+}
+
+#bookList button:hover {
+    border-color: #2c3e50;
+    background-color: #f9f5e9;
+}
+
+/* Active notebook button */
+#bookList button.selected {
+    background-color: #2c3e50;
+    color: #ffffff;
+    border-color: #2c3e50;
+    box-shadow: 0 3px 8px rgba(44, 62, 80, 0.25);
+}
+
+/* White notebook box that opens when you pick a notebook */
+#noteArea {
+    max-width: 980px;
+    margin: 0 auto;
+    background-color: #fffdf7;
+    border: 1px solid #e2d7bc;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(44, 62, 80, 0.08);
+}
+
+/* Form box for adding a task */
+#noteForm {
+    background-color: #f6efe0;
+    border: 1px solid #e5dac0;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+#noteForm input,
+#noteForm select,
+#noteForm button {
+    margin: 0;
+}
+
+#noteForm input {
+    width: 210px;
+}
+
+/* Three column layout */
+.columns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+/* Each column: To do, Doing, Done */
+.column {
+    width: 280px;
+    min-height: 240px;
+    background-color: #f2e8cf;
+    border: 1px solid #dfd3b5;
+    padding: 14px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(44, 62, 80, 0.05);
+}
+
+.column h3 {
+    margin: 0 0 14px;
+    padding-bottom: 8px;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    color: #2c3e50;
+    border-bottom: 2px solid #d9ccb0;
+}
+
+/* Individual task card */
+.note {
+    background-color: #ffffff;
+    padding: 14px;
+    margin-bottom: 12px;
+    text-align: left;
+    border-left: 6px solid #95a5a6;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(44, 62, 80, 0.08);
+    overflow-wrap: break-word;
+    transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.note:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(44, 62, 80, 0.12);
+}
+
+.note-title {
+    display: block;
+    font-size: 16px;
+    color: #2c3e50;
+    margin-bottom: 6px;
+}
+
+.note-info {
+    font-size: 14px;
+    color: #5d6b78;
+    line-height: 1.4;
+    margin: 0 0 10px;
+}
+
+/* Small priority label */
+.note-level {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    background-color: #eef1f4;
+    color: #5d6b78;
+}
+
+/* Button row inside a task card */
+.note div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.note button {
+    font-size: 12px;
+    padding: 6px 10px;
+    margin: 0;
+    border-radius: 6px;
+}
+
+/* Next button */
+.next-btn {
+    background-color: #2c7a7b;
+    color: #ffffff;
+}
+
+.next-btn:hover {
+    background-color: #236162;
+}
+
+/* Edit button */
+.edit-btn {
+    background-color: #e9eef2;
+    color: #2c3e50;
+}
+
+.edit-btn:hover {
+    background-color: #d7e0e7;
+}
+
+/* Delete button */
+.delete-btn {
+    background-color: #fdecea;
+    color: #c0392b;
+}
+
+.delete-btn:hover {
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+
+/* Priority colors: left border and small label */
+.High {
+    border-left-color: #e74c3c;
+}
+
+.High .note-level {
+    background-color: #fde8e8;
+    color: #b83227;
+}
+
+.Medium {
+    border-left-color: #f39c12;
+}
+
+.Medium .note-level {
+    background-color: #fef3dc;
+    color: #b26b00;
+}
+
+.Low {
+    border-left-color: #27ae60;
+}
+
+.Low .note-level {
+    background-color: #e6f7ed;
+    color: #1e7e46;
+}
+
+/* Simple adjustments for small phone screens */
+@media (max-width: 700px) {
+    h1 {
+        font-size: 28px;
+    }
+
+    #noteArea {
+        padding: 16px;
+    }
+
+    #noteForm input,
+    #noteForm select,
+    #noteForm button {
+        width: 100%;
+    }
+
+    .column {
+        width: 100%;
+        min-height: 160px;
+    }
+}
